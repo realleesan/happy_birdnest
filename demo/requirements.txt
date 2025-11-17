@@ -1,0 +1,27 @@
+xin chào, tại source này tôi nhận được 1 job làm web bán yến sào cao cấp 3 ngôn ngữ: việt, anh, trung -> ngôn ngữ chính là việt
+trước đây tôi thường viết bằng php css js sql 
+mục tiêu của web là làm web bán hàng yến sao cao cấp tên thương hiệu Happy Bird's Nest, giao diện sang trọng, màu sắc chủ đạo vàng - trắng - ánh kim, font chữ sang trọng playfair
+yêu cầu của web:
+•	Website 3 ngôn ngữ (Việt – Anh – Trung), ngôn ngữ gốc: Tiếng Việt.
+•	Tích hợp cổng thanh toán quốc tế: Alipay, thẻ Visa/Mastercard.
+•	Phân quyền người dùng và quản trị viên.
+•	Admin có thể thêm/sửa/xóa: sản phẩm, tin tức, hình ảnh, đơn hàng, người dùng.
+•	Quản lý đơn vị vận chuyển, giao hàng nội địa và quốc tế.
+•	Website có báo cáo kinh doanh.
+•	Hỗ trợ responsive, tốc độ tối ưu, bảo mật cơ bản.
+cấu trúc cơ bản của web (có thể phát triển thêm sau này):
+a. Người dùng (Frontend)
+•	Trang chủ.
+•	Danh mục sản phẩm (các loại yến sào).
+•	Chi tiết sản phẩm (mô tả, hình ảnh, giá, tình trạng).
+•	Giỏ hàng / Đặt hàng.
+•	Tin tức / Blog.
+•	Liên hệ (form, bản đồ, hotline).
+•	Hỗ trợ đa ngôn ngữ.
+b. Quản trị viên (Admin Panel)
+•	Quản lý sản phẩm (thêm/sửa/xóa).
+•	Quản lý đơn hàng (nội địa / quốc tế).
+•	Quản lý tin tức và nội dung trang.
+•	Quản lý người dùng.
+•	Quản lý vận chuyển.
+•	Báo cáo kinh doanh.
