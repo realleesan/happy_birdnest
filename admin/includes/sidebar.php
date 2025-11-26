@@ -35,7 +35,10 @@ function isMenuActive($page, $dir = '') {
 // Get current admin info
 $current_admin = getCurrentAdminInfo();
 ?>
-<aside class="admin-sidebar">
+<!-- Sidebar Overlay (Mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="admin-sidebar" id="adminSidebar">
     <div class="sidebar-header">
         <div class="sidebar-brand">
             <h2 class="font-playfair fw-bold text-gold mb-0">
@@ -43,6 +46,9 @@ $current_admin = getCurrentAdminInfo();
             </h2>
             <small class="text-muted">Admin Panel</small>
         </div>
+        <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Đóng menu">
+            <i class="fas fa-times"></i>
+        </button>
     </div>
     
     <div class="sidebar-user">
@@ -215,12 +221,18 @@ $current_admin = getCurrentAdminInfo();
     top: 0;
     z-index: 1000;
     overflow-y: auto;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    margin: 0;
+    padding: 0;
 }
 
 .sidebar-header {
     padding: 25px 20px;
+    padding-right: 60px;
     border-bottom: 1px solid #e0e0e0;
-    background: var(--soft-gray);
+    background: linear-gradient(135deg, var(--soft-gray) 0%, #ffffff 100%);
+    position: relative;
+    flex-shrink: 0;
 }
 
 .sidebar-brand h2 {
@@ -231,6 +243,8 @@ $current_admin = getCurrentAdminInfo();
 .sidebar-user {
     padding: 20px;
     border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+    background: var(--pure-white);
 }
 
 .user-info {
@@ -278,8 +292,10 @@ $current_admin = getCurrentAdminInfo();
     padding: 12px 20px;
     color: var(--text-dark);
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     position: relative;
+    border-radius: 0 25px 25px 0;
+    margin-right: 10px;
 }
 
 .menu-link:hover {
@@ -288,9 +304,11 @@ $current_admin = getCurrentAdminInfo();
 }
 
 .menu-item.active .menu-link {
-    background: var(--light-gold);
+    background: linear-gradient(90deg, var(--light-gold) 0%, rgba(253, 242, 199, 0.5) 100%);
     color: var(--dark-gold);
     border-left: 3px solid var(--primary-gold);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(242, 217, 141, 0.2);
 }
 
 .menu-icon {
@@ -317,7 +335,9 @@ $current_admin = getCurrentAdminInfo();
 .sidebar-footer {
     padding: 20px;
     border-top: 1px solid #e0e0e0;
-    background: var(--soft-gray);
+    background: linear-gradient(135deg, #ffffff 0%, var(--soft-gray) 100%);
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 .logout-link,
@@ -370,5 +390,165 @@ $current_admin = getCurrentAdminInfo();
 .admin-sidebar::-webkit-scrollbar-thumb:hover {
     background: var(--dark-gold);
 }
+
+/* Sidebar Close Button */
+.sidebar-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--pure-white);
+    border: 2px solid #e0e0e0;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.sidebar-close-btn:hover {
+    background: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: white;
+    transform: rotate(90deg);
+    box-shadow: 0 4px 12px rgba(242, 217, 141, 0.4);
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height for mobile */
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+    
+    .admin-sidebar.active {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    .sidebar-header {
+        position: relative;
+        padding-top: 20px;
+        margin: 0;
+    }
+    
+    .sidebar-brand h2 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .sidebar-close-btn {
+        display: none !important;
+    }
+    
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
 </style>
+
+<script>
+// Sidebar Toggle Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('adminSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
+    
+    // Function to open sidebar
+    function openSidebar() {
+        overlay.style.display = 'block';
+        // Force reflow
+        void overlay.offsetWidth;
+        setTimeout(() => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+        document.body.style.padding = '0';
+        document.body.style.margin = '0';
+        document.documentElement.style.overflow = 'hidden';
+    }
+    
+    // Function to close sidebar
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        setTimeout(() => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = '';
+            document.body.style.padding = '';
+            document.body.style.margin = '';
+            document.documentElement.style.overflow = '';
+        }, 300);
+    }
+    
+    // Close button click
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeSidebar);
+    }
+    
+    // Overlay click to close
+    if (overlay) {
+        overlay.addEventListener('click', closeSidebar);
+    }
+    
+    // Expose toggle function globally for header button
+    window.toggleAdminSidebar = function() {
+        if (sidebar.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    };
+    
+    // Close sidebar when clicking on menu links (mobile)
+    const menuLinks = sidebar.querySelectorAll('.menu-link');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth < 992) {
+                closeSidebar();
+            }
+        });
+    });
+});
+</script>
 

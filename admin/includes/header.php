@@ -242,10 +242,53 @@ $page_title = isset($page_title) ? $page_title : 'Admin Panel';
             font-weight: 600;
         }
         
+        /* Sidebar Toggle Button */
+        .sidebar-toggle-btn {
+            background: var(--pure-white);
+            border: 2px solid #e0e0e0;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            padding: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .sidebar-toggle-btn:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(242, 217, 141, 0.4);
+        }
+        
+        .sidebar-toggle-btn:active {
+            transform: scale(0.95);
+        }
+        
         /* Responsive */
-        @media (max-width: 992px) {
+        @media (max-width: 991px) {
             .admin-main {
                 margin-left: 0;
+                padding: 15px;
+            }
+            
+            .admin-header {
+                padding: 15px 20px;
+            }
+            
+            .admin-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .admin-content {
+                padding: 20px;
             }
         }
     </style>
@@ -256,7 +299,14 @@ $page_title = isset($page_title) ? $page_title : 'Admin Panel';
         
         <main class="admin-main">
             <div class="admin-header">
-                <h1><?php echo htmlspecialchars($page_title); ?></h1>
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <button class="sidebar-toggle-btn d-lg-none me-3" onclick="toggleAdminSidebar()" aria-label="Mở menu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h1 class="mb-0"><?php echo htmlspecialchars($page_title); ?></h1>
+                    </div>
+                </div>
                 <?php if (isset($breadcrumbs) && is_array($breadcrumbs)): ?>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
