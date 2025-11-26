@@ -175,7 +175,8 @@ if (!empty($errors)) {
                         <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center">
                                 <label for="password" class="form-label">Mật khẩu <span class="text-danger">*</span></label>
-                                <a href="forgot-password.php" class="text-gold small">Quên mật khẩu?</a>
+                                <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                                <a href="<?php echo SITE_URL; ?>/forgot-password" class="text-gold small">Quên mật khẩu?</a>
                             </div>
                             <div class="input-group">
                                 <span class="input-group-text bg-gold text-white"><i class="fas fa-lock"></i></span>
@@ -201,7 +202,7 @@ if (!empty($errors)) {
 
                     <div class="text-center mt-4">
                         <p class="mb-0">Chưa có tài khoản? 
-                            <a href="register.php" class="text-gold fw-semibold">Đăng ký ngay</a>
+                            <a href="<?php echo SITE_URL; ?>/register" class="text-gold fw-semibold">Đăng ký ngay</a>
                         </p>
                     </div>
                 </div>

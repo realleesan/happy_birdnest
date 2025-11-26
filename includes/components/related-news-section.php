@@ -26,8 +26,8 @@ if (!isset($related_news) || empty($related_news)) {
                     <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
                         <?php if (!empty($news['featured_image'])): ?>
                             <div class="news-thumbnail" style="height: 180px; overflow: hidden;">
-                                <a href="news-detail.php?slug=<?= $news['slug'] ?>">
-                                    <img src="<?= htmlspecialchars($news['featured_image']) ?>" 
+                                <a href="<?php echo SITE_URL; ?>/news/<?= $news['slug'] ?>">
+                                    <img src="<?= htmlspecialchars(ensureHttps($news['featured_image'])) ?>" 
                                          alt="<?= htmlspecialchars($news['title']) ?>" 
                                          class="img-fluid w-100" style="height: 100%; object-fit: cover;">
                                 </a>
@@ -42,7 +42,7 @@ if (!isset($related_news) || empty($related_news)) {
                             </div>
                             
                             <h3 class="h5 card-title">
-                                <a href="news-detail.php?slug=<?= $news['slug'] ?>" 
+                                <a href="<?php echo SITE_URL; ?>/news/<?= $news['slug'] ?>" 
                                    class="text-dark text-decoration-none">
                                     <?= htmlspecialchars($news['title']) ?>
                                 </a>
@@ -55,7 +55,7 @@ if (!isset($related_news) || empty($related_news)) {
                             <?php endif; ?>
                             
                             <div class="mt-3">
-                                <a href="news-detail.php?slug=<?= $news['slug'] ?>" 
+                                <a href="<?php echo SITE_URL; ?>/news/<?= $news['slug'] ?>" 
                                    class="btn btn-sm btn-outline-gold">
                                     Xem thêm <i class="fas fa-arrow-right ms-1"></i>
                                 </a>

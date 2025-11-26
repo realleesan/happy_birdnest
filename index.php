@@ -49,7 +49,7 @@ $testimonials = $db->query("
             </div>
             <div class="col-lg-6">
                 <div class="hero-image text-center">
-                    <img src="demo/mockup/yensao.png" alt="Yến Sào Cao Cấp" class="img-fluid rounded-3">
+                    <img src="<?php echo ensureHttps(SITE_URL . '/demo/mockup/yensao.png'); ?>" alt="Yến Sào Cao Cấp" class="img-fluid rounded-3">
                 </div>
             </div>
         </div>
@@ -133,7 +133,7 @@ $testimonials = $db->query("
             </div>
             <div class="col-lg-6">
                 <div class="about-image position-relative">
-                    <img src="demo/mockup/yensao.png" alt="Về Happy Bird's Nest" class="img-fluid rounded-3 shadow-lg">
+                    <img src="<?php echo ensureHttps(SITE_URL . '/demo/mockup/yensao.png'); ?>" alt="Về Happy Bird's Nest" class="img-fluid rounded-3 shadow-lg">
                     <div class="about-badge position-absolute" style="bottom: 30px; left: 30px;">
                         <div class="badge-content bg-white p-4 rounded-3 shadow text-center">
                             <h4 class="text-gold font-playfair fw-bold mb-1">10+</h4>
@@ -161,7 +161,7 @@ $testimonials = $db->query("
             <div class="col-lg-3 col-md-6">
                 <div class="product-card luxury-card h-100">
                     <div class="product-image position-relative">
-                        <img src="<?php echo htmlspecialchars($product['image_url'] ?? 'demo/mockup/yensao.png'); ?>" 
+                        <img src="<?php echo htmlspecialchars(ensureHttps($product['image_url'] ?? SITE_URL . '/demo/mockup/yensao.png')); ?>" 
                              alt="<?php echo htmlspecialchars($product['product_name']); ?>" class="img-fluid">
                         <?php if (!empty($product['badge'])): ?>
                         <div class="product-badge position-absolute top-0 start-0 m-3">
@@ -301,7 +301,7 @@ $testimonials = $db->query("
                         <p class="testimonial-text mb-0"><?php echo htmlspecialchars($testimonial['testimonial_text']); ?></p>
                     </div>
                     <div class="testimonial-author d-flex align-items-center">
-                        <img src="<?php echo htmlspecialchars($testimonial['customer_avatar'] ?? 'demo/mockup/yensao.png'); ?>" 
+                        <img src="<?php echo htmlspecialchars(ensureHttps($testimonial['customer_avatar'] ?? SITE_URL . '/demo/mockup/yensao.png')); ?>" 
                              alt="<?php echo htmlspecialchars($testimonial['customer_name']); ?>" 
                              class="author-avatar rounded-circle me-3" width="60" height="60">
                         <div>

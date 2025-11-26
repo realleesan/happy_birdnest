@@ -55,7 +55,7 @@ function isSidebarActive($page, $current_page) {
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body text-center p-4">
             <div class="position-relative d-inline-block mb-3">
-                <img src="<?php echo !empty($user['avatar_url']) ? htmlspecialchars($user['avatar_url']) : 'https://ui-avatars.com/api/?name=' . urlencode($full_name); ?>" 
+                <img src="<?php echo !empty($user['avatar_url']) ? htmlspecialchars(ensureHttps($user['avatar_url'])) : 'https://ui-avatars.com/api/?name=' . urlencode($full_name); ?>" 
                      alt="User Avatar" class="rounded-circle" width="100" height="100" style="object-fit: cover;">
                 <button class="btn btn-gold btn-sm rounded-circle position-absolute bottom-0 end-0 p-0 d-flex align-items-center justify-content-center" 
                         style="width: 30px; height: 30px; transform: translate(25%, 25%);" 
@@ -69,25 +69,26 @@ function isSidebarActive($page, $current_page) {
             <p class="text-muted small mb-3">Thành viên từ <?php echo date('d/m/Y', strtotime($join_date)); ?></p>
         </div>
         <div class="list-group list-group-flush">
-            <a href="account.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('account', $active_page ?? ''); ?>">
+            <?php require_once __DIR__ . '/../config.php'; ?>
+            <a href="<?php echo SITE_URL; ?>/account" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('account', $active_page ?? ''); ?>">
                 <i class="fas fa-user-circle me-2"></i> Thông tin tài khoản
             </a>
-            <a href="cart.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('cart', $active_page ?? ''); ?>">
+            <a href="<?php echo SITE_URL; ?>/cart" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('cart', $active_page ?? ''); ?>">
                 <i class="fas fa-shopping-cart me-2"></i> Giỏ hàng
             </a>
-            <a href="orders.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('orders', $active_page ?? ''); ?>">
+            <a href="<?php echo SITE_URL; ?>/orders" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('orders', $active_page ?? ''); ?>">
                 <i class="fas fa-shopping-bag me-2"></i> Đơn hàng
             </a>
-            <a href="wishlist.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('wishlist', $active_page ?? ''); ?>">
+            <a href="<?php echo SITE_URL; ?>/wishlist" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('wishlist', $active_page ?? ''); ?>">
                 <i class="fas fa-heart me-2"></i> Yêu thích
             </a>
-            <a href="addresses.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('addresses', $active_page ?? ''); ?>">
+            <a href="<?php echo SITE_URL; ?>/addresses" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('addresses', $active_page ?? ''); ?>">
                 <i class="fas fa-map-marker-alt me-2"></i> Sổ địa chỉ
             </a>
-            <a href="change-password.php" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('change-password', $active_page ?? ''); ?>">
+            <a href="<?php echo SITE_URL; ?>/change-password" class="list-group-item list-group-item-action border-0 py-3 px-4 <?php echo isSidebarActive('change-password', $active_page ?? ''); ?>">
                 <i class="fas fa-key me-2"></i> Đổi mật khẩu
             </a>
-            <a href="logout.php" class="list-group-item list-group-item-action text-danger border-0 py-3 px-4">
+            <a href="<?php echo SITE_URL; ?>/auth/logout.php" class="list-group-item list-group-item-action text-danger border-0 py-3 px-4">
                 <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
             </a>
         </div>

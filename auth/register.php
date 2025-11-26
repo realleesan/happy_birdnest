@@ -233,7 +233,8 @@ if (!empty($errors)) {
 
                     <div class="text-center mt-4">
                         <p class="mb-0">Đã có tài khoản? 
-                            <a href="login.php" class="text-gold fw-semibold">Đăng nhập ngay</a>
+                            <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                            <a href="<?php echo SITE_URL; ?>/login" class="text-gold fw-semibold">Đăng nhập ngay</a>
                         </p>
                     </div>
                 </div>

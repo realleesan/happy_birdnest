@@ -1,4 +1,7 @@
 <?php
+// Include config trước để force HTTPS redirect nếu cần (cho non-AJAX requests)
+require_once __DIR__ . '/../includes/config.php';
+
 // Start session
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

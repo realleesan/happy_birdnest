@@ -3,6 +3,12 @@
  * Authentication Helper Functions
  */
 
+// Include config trước để force HTTPS redirect nếu cần
+require_once __DIR__ . '/../includes/config.php';
+
+// Include database connection
+require_once __DIR__ . '/../includes/database.php';
+
 // Initialize session only once per request
 if (!isset($GLOBALS['session_initialized'])) {
     if (session_status() === PHP_SESSION_NONE) {
@@ -10,9 +16,6 @@ if (!isset($GLOBALS['session_initialized'])) {
     }
     $GLOBALS['session_initialized'] = true;
 }
-
-// Include database connection
-require_once __DIR__ . '/../includes/database.php';
 
 /**
  * Check if user is logged in
@@ -36,8 +39,9 @@ function isAdmin() {
  */
 function requireLogin() {
     if (!isLoggedIn()) {
+        require_once __DIR__ . '/../includes/config.php';
         $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
-        header('Location: login.php');
+        header('Location: ' . SITE_URL . '/login');
         exit();
     }
 }
@@ -49,7 +53,8 @@ function requireLogin() {
 function requireAdmin() {
     requireLogin();
     if (!isAdmin()) {
-        header('Location: /');
+        require_once __DIR__ . '/../includes/config.php';
+        header('Location: ' . SITE_URL . '/');
         exit();
     }
 }

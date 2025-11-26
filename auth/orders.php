@@ -227,7 +227,8 @@ try {
                                 Đơn hàng của tôi
                                 <span class="badge bg-gold text-white ms-2"><?= count($orders) ?></span>
                             </h5>
-                            <a href="../products.php" class="btn btn-outline-gold btn-sm">
+                            <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                            <a href="<?php echo SITE_URL; ?>/products" class="btn btn-outline-gold btn-sm">
                                 <i class="fas fa-shopping-bag me-1"></i>Tiếp tục mua sắm
                             </a>
                         </div>
@@ -276,7 +277,7 @@ try {
                                 </div>
                                 <h5 class="font-crimson mb-3">Bạn chưa có đơn hàng nào</h5>
                                 <p class="text-muted mb-4">Hãy khám phá và mua sắm những sản phẩm yến sào cao cấp</p>
-                                <a href="../products.php" class="btn btn-gold">
+                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-gold">
                                     <i class="fas fa-shopping-bag me-2"></i>Khám phá sản phẩm
                                 </a>
                             </div>
@@ -332,7 +333,7 @@ try {
                                                              style="width: 60px; height: 60px; object-fit: cover;">
                                                         <div class="flex-grow-1">
                                                             <h6 class="mb-1 font-crimson fw-semibold">
-                                                                <a href="../views/products-detail.php?id=<?= $item['product_id'] ?>" 
+                                                                <a href="<?php echo SITE_URL; ?>/products/<?= $item['product_id'] ?>" 
                                                                    class="text-decoration-none text-dark">
                                                                     <?= htmlspecialchars($item['product_name']) ?>
                                                                 </a>
@@ -457,7 +458,7 @@ try {
                                                         </button>
                                                     <?php endif; ?>
                                                     
-                                                    <a href="../views/products-detail.php?id=<?= $order['items'][0]['product_id'] ?? '' ?>" 
+                                                    <a href="<?php echo SITE_URL; ?>/products/<?= $order['items'][0]['product_id'] ?? '' ?>" 
                                                        class="btn btn-outline-gold btn-sm">
                                                         <i class="fas fa-eye me-2"></i>Xem sản phẩm
                                                     </a>

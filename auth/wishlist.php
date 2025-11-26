@@ -122,7 +122,8 @@ try {
                                 <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#clearAllModal">
                                     <i class="fas fa-trash-alt me-1"></i>Xóa tất cả
                                 </button>
-                                <a href="../products.php" class="btn btn-gold btn-sm">
+                                <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-gold btn-sm">
                                     <i class="fas fa-shopping-bag me-1"></i>Tiếp tục mua sắm
                                 </a>
                             </div>
@@ -136,7 +137,7 @@ try {
                                 </div>
                                 <h5 class="font-crimson mb-3">Danh sách yêu thích trống</h5>
                                 <p class="text-muted mb-4">Bạn chưa có sản phẩm nào trong danh sách yêu thích</p>
-                                <a href="../products.php" class="btn btn-gold">
+                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-gold">
                                     <i class="fas fa-shopping-bag me-2"></i>Khám phá sản phẩm
                                 </a>
                             </div>
@@ -172,7 +173,7 @@ try {
                                                 </div>
                                                 
                                                 <h6 class="card-title font-crimson fw-semibold mb-2">
-                                                    <a href="../views/products-detail.php?id=<?= $product['product_id'] ?>" 
+                                                    <a href="<?php echo SITE_URL; ?>/products/<?= $product['product_id'] ?>" 
                                                        class="text-decoration-none text-dark">
                                                         <?= htmlspecialchars($product['product_name']) ?>
                                                     </a>
@@ -230,7 +231,7 @@ try {
                                                 <!-- Actions -->
                                                 <div class="mt-auto">
                                                     <div class="d-grid gap-2">
-                                                        <a href="../views/products-detail.php?id=<?= $product['product_id'] ?>" 
+                                                        <a href="<?php echo SITE_URL; ?>/products/<?= $product['product_id'] ?>" 
                                                            class="btn btn-gold">
                                                             <i class="fas fa-eye me-2"></i>Xem chi tiết
                                                         </a>

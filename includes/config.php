@@ -6,17 +6,67 @@
  * Please do not modify this file unless you know what you're doing.
  */
 
+// Force HTTPS redirect for production domain (MUST be first, before any output)
+$is_production_redirect = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'happybirdnest.com') !== false;
+if ($is_production_redirect && (!isset($_SERVER['HTTPS']) || $_SERVER['HTTPS'] !== 'on')) {
+    // Check if behind proxy/load balancer
+    if (!isset($_SERVER['HTTP_X_FORWARDED_PROTO']) || $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'https') {
+        // Redirect to HTTPS
+        $https_url = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+        header('HTTP/1.1 301 Moved Permanently');
+        header('Location: ' . $https_url);
+        exit();
+    }
+}
+
+// Configure session cookie security for HTTPS
+// Only set if session hasn't started yet (some files may start session before including config)
+$is_production = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'happybirdnest.com') !== false;
+
+if ($is_production && session_status() === PHP_SESSION_NONE) {
+    // Secure session settings for production (HTTPS)
+    // These MUST be set before session_start() is called
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_secure', '1'); // Only send cookie over HTTPS
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_samesite', 'Strict');
+    
+    // Set cookie parameters
+    session_set_cookie_params([
+        'lifetime' => 0, // Session cookie (expires when browser closes)
+        'path' => '/',
+        'domain' => '',
+        'secure' => true, // HTTPS only
+        'httponly' => true, // Prevent JavaScript access
+        'samesite' => 'Strict' // CSRF protection
+    ]);
+}
+
 // Site Information
 define('SITE_NAME', 'Happy Bird\'s Nest');
 define('SITE_TAGLINE', 'Tinh hoa yến sào Việt Nam');
 
-// Auto-detect site URL (supports both localhost and ngrok)
+// Auto-detect site URL (supports localhost, ngrok, and production)
 function getSiteUrl() {
-    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'];
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
     
-    // If running on ngrok, use the ngrok URL with correct path
+    // Production domain - happybirdnest.com - ALWAYS use HTTPS
+    if (strpos($host, 'happybirdnest.com') !== false) {
+        // Force HTTPS for production domain
+        return 'https://' . $host;
+    }
+    
+    // If running on ngrok, detect protocol
     if (strpos($host, 'ngrok') !== false || strpos($host, 'ngrok-free') !== false) {
+        $protocol = 'http';
+        if (
+            (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ||
+            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ||
+            (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443) ||
+            (isset($_SERVER['REQUEST_SCHEME']) && $_SERVER['REQUEST_SCHEME'] === 'https')
+        ) {
+            $protocol = 'https';
+        }
         return $protocol . '://' . $host . '/happy_birdnest';
     }
     
@@ -85,10 +135,22 @@ define('BREAKPOINT_XL', '1200px');
 define('BREAKPOINT_XXL', '1400px');
 
 // Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'happy_birdnest');
+// Auto-detect environment and use appropriate database settings
+$is_production_db = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'happybirdnest.com') !== false;
+
+if ($is_production_db) {
+    // Production database settings
+    define('DB_HOST', 'localhost');
+    define('DB_USER', 'hap69489_yensaovlxx');
+    define('DB_PASS', '21042005nhat');
+    define('DB_NAME', 'hap69489_yensaovlxx');
+} else {
+    // Development database settings (localhost)
+    define('DB_HOST', 'localhost');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+    define('DB_NAME', 'happy_birdnest');
+}
 
 // Path Configuration
 define('ROOT_PATH', dirname(dirname(__FILE__)));
@@ -100,6 +162,39 @@ define('ASSETS_URL', SITE_URL . '/assets');
 define('IMAGES_URL', SITE_URL . '/assets/images');
 define('CSS_URL', SITE_URL . '/assets/css');
 define('JS_URL', SITE_URL . '/assets/js');
+
+/**
+ * Ensure URL uses HTTPS for production domain
+ * Converts HTTP URLs to HTTPS for happybirdnest.com
+ * 
+ * @param string $url The URL to process
+ * @return string URL with HTTPS protocol for production domain
+ */
+function ensureHttps($url) {
+    // If empty or already protocol-relative, return as is
+    if (empty($url) || strpos($url, '//') === 0) {
+        return $url;
+    }
+    
+    // If it's a relative URL (starts with /), prepend SITE_URL
+    if (strpos($url, '/') === 0 && strpos($url, '//') !== 0) {
+        return SITE_URL . $url;
+    }
+    
+    // Check if it's for production domain
+    $is_production = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'happybirdnest.com') !== false;
+    
+    if ($is_production) {
+        // Convert http://happybirdnest.com to https://happybirdnest.com
+        $url = preg_replace('/^http:\/\/(www\.)?happybirdnest\.com/i', 'https://$1happybirdnest.com', $url);
+        // Convert any http:// URLs to https:// for production
+        if (strpos($url, 'http://') === 0 && strpos($url, 'http://localhost') !== 0) {
+            $url = str_replace('http://', 'https://', $url);
+        }
+    }
+    
+    return $url;
+}
 
 // Contact Information
 define('CONTACT_PHONE', '1900 1234');
@@ -189,7 +284,7 @@ if (defined('DEBUG_MODE') && DEBUG_MODE === true) {
 // Timezone
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 
-// Start Session
+// Start Session (session settings already configured at top of file)
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

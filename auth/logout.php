@@ -2,6 +2,9 @@
 /**
  * Logout - Works for both regular users and admin
  */
+// Include config trước để force HTTPS redirect nếu cần
+require_once __DIR__ . '/../includes/config.php';
+
 // Start session if not already started
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -14,6 +17,6 @@ $_SESSION = array();
 session_destroy();
 
 // Redirect to homepage
-header('Location: /Happy_BirdNest/');
+header('Location: ' . SITE_URL . '/');
 exit();
 ?>

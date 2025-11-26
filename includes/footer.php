@@ -46,10 +46,10 @@ require_once __DIR__ . '/config.php';
                             <h5 class="font-crimson fw-bold text-gold mb-4">Liên Kết</h5>
                             <ul class="footer-links list-unstyled">
                                 <li class="mb-2"><a href="<?php echo SITE_URL; ?>" class="text-light text-decoration-none">Trang Chủ</a></li>
-                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/about.php" class="text-light text-decoration-none">Giới Thiệu</a></li>
-                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/products.php" class="text-light text-decoration-none">Sản Phẩm</a></li>
-                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/news.php" class="text-light text-decoration-none">Tin Tức</a></li>
-                                <li><a href="<?php echo SITE_URL; ?>/contact.php" class="text-light text-decoration-none">Liên Hệ</a></li>
+                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/about" class="text-light text-decoration-none">Giới Thiệu</a></li>
+                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/products" class="text-light text-decoration-none">Sản Phẩm</a></li>
+                                <li class="mb-2"><a href="<?php echo SITE_URL; ?>/news" class="text-light text-decoration-none">Tin Tức</a></li>
+                                <li><a href="<?php echo SITE_URL; ?>/contact" class="text-light text-decoration-none">Liên Hệ</a></li>
                             </ul>
                         </div>
                     </div>

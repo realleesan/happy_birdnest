@@ -164,7 +164,8 @@ try {
                                 <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#clearCartModal">
                                     <i class="fas fa-trash-alt me-1"></i>Xóa tất cả
                                 </button>
-                                <a href="../products.php" class="btn btn-outline-gold btn-sm">
+                                <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-outline-gold btn-sm">
                                     <i class="fas fa-plus me-1"></i>Tiếp tục mua sắm
                                 </a>
                             </div>
@@ -178,7 +179,7 @@ try {
                                 </div>
                                 <h5 class="font-crimson mb-3">Giỏ hàng trống</h5>
                                 <p class="text-muted mb-4">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
-                                <a href="../products.php" class="btn btn-gold">
+                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-gold">
                                     <i class="fas fa-shopping-bag me-2"></i>Khám phá sản phẩm
                                 </a>
                             </div>
@@ -198,7 +199,7 @@ try {
                                                     </div>
                                                     <div class="col-md-4">
                                                         <h6 class="font-crimson fw-semibold mb-1">
-                                                            <a href="../views/products-detail.php?id=<?= $item['product_id'] ?>" 
+                                                            <a href="<?php echo SITE_URL; ?>/products/<?= $item['product_id'] ?>" 
                                                                class="text-decoration-none text-dark">
                                                                 <?= htmlspecialchars($item['product_name']) ?>
                                                             </a>
@@ -260,7 +261,7 @@ try {
                                                             <label class="form-label small text-muted mb-2 d-block">Thao tác:</label>
                                                             <div class="d-flex justify-content-center gap-2">
                                                                 <button class="btn btn-outline-primary btn-sm action-btn" 
-                                                                        onclick="window.location.href='../views/products-detail.php?id=<?= $item['product_id'] ?>'"
+                                                                        onclick="window.location.href='<?php echo SITE_URL; ?>/products/<?= $item['product_id'] ?>'"
                                                                         title="Xem chi tiết">
                                                                     <i class="fas fa-eye"></i>
                                                                 </button>
@@ -316,10 +317,10 @@ try {
                                             </div>
                                             
                                             <div class="d-grid gap-2">
-                                                <a href="../payment/checkout.php" class="btn btn-gold btn-lg">
+                                                <a href="<?php echo SITE_URL; ?>/payment/checkout" class="btn btn-gold btn-lg">
                                                     <i class="fas fa-credit-card me-2"></i>Thanh toán ngay
                                                 </a>
-                                                <a href="../products.php" class="btn btn-outline-gold">
+                                                <a href="<?php echo SITE_URL; ?>/products" class="btn btn-outline-gold">
                                                     <i class="fas fa-shopping-bag me-2"></i>Tiếp tục mua sắm
                                                 </a>
                                             </div>

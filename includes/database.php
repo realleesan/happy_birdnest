@@ -233,11 +233,31 @@ class Database {
         error_log("Database Error: " . $e->getMessage());
         error_log("Stack trace: " . $e->getTraceAsString());
         
-        // Show error in development mode
-        if (defined('DEBUG_MODE') && DEBUG_MODE === true) {
+        // Check if it's an access denied error
+        $is_access_denied = strpos($e->getMessage(), 'Access denied') !== false || 
+                           strpos($e->getMessage(), '1044') !== false ||
+                           strpos($e->getMessage(), '1045') !== false;
+        
+        // Show error in development mode or if access denied (to help fix config)
+        if (defined('DEBUG_MODE') && DEBUG_MODE === true || $is_access_denied) {
             echo "<div style='background: #f8d7da; color: #721c24; padding: 20px; margin: 20px; border: 1px solid #f5c6cb; border-radius: 5px;'>";
             echo "<h3>Database Error</h3>";
             echo "<p><strong>Message:</strong> " . htmlspecialchars($e->getMessage()) . "</p>";
+            
+            if ($is_access_denied) {
+                echo "<div style='background: #fff3cd; color: #856404; padding: 15px; margin: 15px 0; border: 1px solid #ffeaa7; border-radius: 5px;'>";
+                echo "<h4>Hướng dẫn sửa lỗi:</h4>";
+                echo "<ol>";
+                echo "<li>Đăng nhập vào <strong>cPanel</strong> của hosting</li>";
+                echo "<li>Vào <strong>MySQL Databases</strong></li>";
+                echo "<li>Kiểm tra tên database chính xác (có thể khác với username)</li>";
+                echo "<li>Cập nhật <code>DB_NAME</code> trong file <code>includes/config.php</code></li>";
+                echo "<li>Đảm bảo user <code>" . htmlspecialchars(DB_USER) . "</code> có quyền truy cập database</li>";
+                echo "</ol>";
+                echo "<p><strong>Lưu ý:</strong> Trên shared hosting, tên database thường có format: <code>username_dbname</code> hoặc <code>username_db</code></p>";
+                echo "</div>";
+            }
+            
             echo "<p><strong>File:</strong> " . htmlspecialchars($e->getFile()) . "</p>";
             echo "<p><strong>Line:</strong> " . $e->getLine() . "</p>";
             echo "</div>";

@@ -19,7 +19,14 @@ if (!isset($cta_title)) {
                 <?php if (isset($cta_description)): ?>
                     <p class="mb-4"><?php echo htmlspecialchars($cta_description); ?></p>
                 <?php endif; ?>
-                <a href="<?php echo $cta_link ?? 'contact.php'; ?>" class="btn btn-gold btn-lg">
+                <?php 
+                require_once __DIR__ . '/../config.php';
+                $cta_url = $cta_link ?? 'contact';
+                if (!preg_match('/^https?:\/\//', $cta_url) && !preg_match('/^\//', $cta_url)) {
+                    $cta_url = SITE_URL . '/' . $cta_url;
+                }
+                ?>
+                <a href="<?php echo $cta_url; ?>" class="btn btn-gold btn-lg">
                     <?php echo $cta_button ?? 'Liên Hệ Ngay'; ?>
                 </a>
             </div>

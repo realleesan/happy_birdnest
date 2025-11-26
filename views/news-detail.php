@@ -11,7 +11,7 @@ $pdo = $db->getConnection();
 
 // Check if slug is provided
 if (!isset($_GET['slug']) || empty($_GET['slug'])) {
-    header('Location: ' . SITE_URL . '/news.php');
+    header('Location: ' . SITE_URL . '/news');
     exit();
 }
 
@@ -53,7 +53,7 @@ if (!$news) {
         ]);
         $related_news = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    header('Location: ' . SITE_URL . '/news.php');
+    header('Location: ' . SITE_URL . '/news');
     exit();
 }
 
@@ -116,7 +116,7 @@ $formatted_date = $publish_date->format('d/m/Y H:i');
                     <!-- Featured Image -->
                     <?php if (!empty($news['featured_image'])): ?>
                         <div class="news-featured-image mb-4">
-                            <img src="<?php echo htmlspecialchars($news['featured_image']); ?>" 
+                            <img src="<?php echo htmlspecialchars(ensureHttps($news['featured_image'])); ?>" 
                                  alt="<?php echo htmlspecialchars($news['title']); ?>" 
                                  class="img-fluid rounded-3 w-100">
                         </div>
@@ -129,7 +129,7 @@ $formatted_date = $publish_date->format('d/m/Y H:i');
                         </div>
                         <div class="me-3">
                             <i class="far fa-folder me-1"></i> 
-                            <a href="news.php?category=<?php echo $news['category_slug']; ?>" class="text-muted">
+                            <a href="<?php echo SITE_URL; ?>/news?category=<?php echo $news['category_slug']; ?>" class="text-muted">
                                 <?php echo htmlspecialchars($news['category_name']); ?>
                             </a>
                         </div>
@@ -173,7 +173,7 @@ $formatted_date = $publish_date->format('d/m/Y H:i');
                             <h6 class="d-inline-block me-2">Tags:</h6>
                             <div class="d-inline-flex flex-wrap" style="gap: 8px;">
                                 <?php foreach ($tags as $tag): ?>
-                                    <a href="<?php echo SITE_URL; ?>/news.php?tag=<?php echo urlencode($tag['tag_slug']); ?>" 
+                                    <a href="<?php echo SITE_URL; ?>/news?tag=<?php echo urlencode($tag['tag_slug']); ?>" 
                                        class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                                         <?php echo htmlspecialchars($tag['tag_name']); ?>
                                     </a>

@@ -29,19 +29,23 @@ if (!isset($products) || empty($products)) {
                         <?php endif; ?>
                         
                         <div class="product-image position-relative overflow-hidden">
-                            <a href="product-detail.php?id=<?= $product['product_id'] ?>">
+                            <a href="<?php echo SITE_URL; ?>/products/<?= $product['product_id'] ?>">
                                 <?php
-                                // Fix image URL for localhost
+                                // Fix image URL for localhost and ensure HTTPS for production
                                 $img_url = $product['image_url'] ?? 'assets/images/placeholder.jpg';
                                 if (!empty($img_url)) {
                                     if (preg_match('/^https?:\/\//', $img_url)) {
-                                        // Full URL, use as is
+                                        // Full URL, ensure HTTPS for production
+                                        $img_url = ensureHttps($img_url);
                                     } elseif (strpos($img_url, '/') === 0) {
                                         // Already absolute path
                                         if (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false) {
                                             if (strpos($img_url, '/Happy_BirdNest/') === false && strpos($img_url, '/uploads/') !== false) {
                                                 $img_url = '/Happy_BirdNest' . $img_url;
                                             }
+                                        } else {
+                                            // Production: prepend SITE_URL to ensure HTTPS
+                                            $img_url = SITE_URL . $img_url;
                                         }
                                     } else {
                                         $img_url = '/' . ltrim($img_url, '/');
@@ -49,22 +53,27 @@ if (!isset($products) || empty($products)) {
                                             if (strpos($img_url, '/Happy_BirdNest/') === false && strpos($img_url, '/uploads/') !== false) {
                                                 $img_url = '/Happy_BirdNest' . $img_url;
                                             }
+                                        } else {
+                                            // Production: prepend SITE_URL to ensure HTTPS
+                                            $img_url = SITE_URL . $img_url;
                                         }
                                     }
                                 } else {
-                                    $img_url = '/Happy_BirdNest/assets/images/placeholder.jpg';
+                                    $img_url = strpos($_SERVER['HTTP_HOST'], 'localhost') !== false 
+                                        ? '/Happy_BirdNest/assets/images/placeholder.jpg'
+                                        : SITE_URL . '/assets/images/placeholder.jpg';
                                 }
                                 ?>
                                 <img src="<?= htmlspecialchars($img_url) ?>" 
                                      class="card-img-top" 
                                      alt="<?= htmlspecialchars($product['product_name']) ?>"
-                                     onerror="this.src='/Happy_BirdNest/assets/images/placeholder.jpg'; this.onerror=null;">
+                                     onerror="this.src='<?= htmlspecialchars(strpos($_SERVER['HTTP_HOST'], 'localhost') !== false ? '/Happy_BirdNest/assets/images/placeholder.jpg' : SITE_URL . '/assets/images/placeholder.jpg') ?>'; this.onerror=null;">
                             </a>
                         </div>
                         
                         <div class="card-body">
                             <h3 class="h5 card-title mb-2">
-                                <a href="product-detail.php?id=<?= $product['product_id'] ?>" class="text-dark text-decoration-none">
+                                <a href="<?php echo SITE_URL; ?>/products/<?= $product['product_id'] ?>" class="text-dark text-decoration-none">
                                     <?= htmlspecialchars($product['product_name']) ?>
                                 </a>
                             </h3>

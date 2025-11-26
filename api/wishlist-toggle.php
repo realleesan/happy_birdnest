@@ -4,8 +4,13 @@
  * Xử lý thêm/xóa sản phẩm khỏi wishlist
  */
 
+// Include config trước để force HTTPS redirect nếu cần (cho non-AJAX requests)
+require_once __DIR__ . '/../includes/config.php';
+
 // Bắt đầu session
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Set content type
 header('Content-Type: application/json');

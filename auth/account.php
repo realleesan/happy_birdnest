@@ -252,7 +252,7 @@ include '../includes/components/page-header.php';
                                 <?php else: ?>
                                     <div class="text-center py-3">
                                         <p class="text-muted small mb-2">Bạn chưa có đơn hàng nào</p>
-                                        <a href="<?php echo SITE_URL; ?>/products.php" class="btn btn-sm btn-outline-gold">Mua sắm ngay</a>
+                                        <a href="<?php echo SITE_URL; ?>/products" class="btn btn-sm btn-outline-gold">Mua sắm ngay</a>
                                     </div>
                                 <?php endif; ?>
                             </div>

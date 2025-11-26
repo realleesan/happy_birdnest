@@ -11,6 +11,12 @@ $page_title = isset($page_title) ? $page_title : 'Trang Chủ';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="mTU4TPgg3nzGPioOOj3tqxl3lwIluG9r9nwGRk3o">
+    <?php
+    // Force HTTPS upgrade for production domain
+    $is_production_meta = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'happybirdnest.com') !== false;
+    if ($is_production_meta): ?>
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <?php endif; ?>
 
     <title><?php echo htmlspecialchars($page_title . ' - ' . SITE_NAME); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars(SITE_NAME . ' - ' . SITE_TAGLINE); ?>">
@@ -403,6 +409,73 @@ $page_title = isset($page_title) ? $page_title : 'Trang Chủ';
         }
     }
 </style>
+<style>
+    @media (max-width: 991px) {
+    /* Mobile layout: center site title/logo, keep hamburger left and above widget */
+    .navbar {
+        position: relative;
+    }
+    .navbar .navbar-toggler {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1300;
+    }
+    .navbar .navbar-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1299;
+        margin: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    /* Keep collapse/content below header when opened */
+    /* Make mobile menu overlay instead of pushing content */
+    .navbar .collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        z-index: 1280;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        padding: 0.5rem 0;
+    }
+    /* Ensure widget stays behind toggler but remains fixed */
+    .elfsight-app-f9af880a-e733-4788-a640-f6c79d04da35 {
+        z-index: 1200;
+    }
+}
+
+/* ===== Fix overflow ngang trên mobile =====
+   Thêm các quy tắc bảo hộ để ngăn phần tử nào đó ép rộng vượt viewport,
+   đặc biệt là widget/iframe hoặc phần tử absolute/fixed. */
+/* Ngăn tràn ngang toàn cục */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Hạn chế widget/tài nguyên nhúng vượt quá viewport */
+.elfsight-app-f9af880a-e733-4788-a640-f6c79d04da35,
+.elfsight-app-f9af880a-e733-4788-a640-f6c79d04da35 iframe,
+iframe {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Đảm bảo các phần tử absolute/fixed giữ trong viewport */
+.navbar .collapse,
+.position-fixed,
+.position-absolute {
+    box-sizing: border-box;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+}
+</style>
 </head>
 <body>
     <!-- Preloader -->
@@ -450,26 +523,26 @@ $page_title = isset($page_title) ? $page_title : 'Trang Chủ';
                     </li>
                     <li class="nav-item">
                         <a class="nav-link font-crimson px-4 <?php echo isActive('products.php', $current_page_file) ? 'text-gold fw-semibold' : 'text-dark'; ?>" 
-                           href="<?php echo SITE_URL; ?>/products.php">Sản Phẩm</a>
+                           href="<?php echo SITE_URL; ?>/products">Sản Phẩm</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link font-crimson px-4 <?php echo isActive('about.php', $current_page_file) ? 'text-gold fw-semibold' : 'text-dark'; ?>" 
-                           href="<?php echo SITE_URL; ?>/about.php">Giới Thiệu</a>
+                           href="<?php echo SITE_URL; ?>/about">Giới Thiệu</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link font-crimson px-4 <?php echo isActive('news.php', $current_page_file) ? 'text-gold fw-semibold' : 'text-dark'; ?>" 
-                           href="<?php echo SITE_URL; ?>/news.php">Tin Tức</a>
+                           href="<?php echo SITE_URL; ?>/news">Tin Tức</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link font-crimson px-4 <?php echo isActive('contact.php', $current_page_file) ? 'text-gold fw-semibold' : 'text-dark'; ?>" 
-                           href="<?php echo SITE_URL; ?>/contact.php">Liên Hệ</a>
+                           href="<?php echo SITE_URL; ?>/contact">Liên Hệ</a>
                     </li>
                 </ul>
                 
                 <!-- Right Side -->
                 <div class="d-flex align-items-center">
                     <!-- Cart -->
-                    <a href="<?php echo SITE_URL; ?>/auth/cart.php" class="text-dark me-3 position-relative" title="Giỏ hàng">
+                    <a href="<?php echo SITE_URL; ?>/cart" class="text-dark me-3 position-relative" title="Giỏ hàng">
                         <i class="fas fa-shopping-cart fs-4"></i>
                         <span class="cart-count badge bg-gold text-dark position-absolute top-0 start-100 translate-middle rounded-pill d-none" style="font-size: 0.7rem; min-width: 18px; height: 18px; line-height: 18px;">0</span>
                     </a>
@@ -491,7 +564,7 @@ $page_title = isset($page_title) ? $page_title : 'Trang Chủ';
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminAccountDropdown">
                                 <li>
-                                    <a class="dropdown-item" href="<?php echo SITE_URL; ?>/auth/account.php">
+                                    <a class="dropdown-item" href="<?php echo SITE_URL; ?>/account">
                                         <i class="fas fa-user me-2"></i>Tài khoản (User)
                                     </a>
                                 </li>
@@ -505,7 +578,7 @@ $page_title = isset($page_title) ? $page_title : 'Trang Chủ';
                         </div>
                     <?php else: ?>
                         <!-- Regular User Account -->
-                        <a href="<?php echo SITE_URL; ?>/auth/account.php" class="text-dark me-3" title="Tài khoản">
+                        <a href="<?php echo SITE_URL; ?>/account" class="text-dark me-3" title="Tài khoản">
                             <i class="fas fa-user-circle fs-4"></i>
                         </a>
                     <?php endif; ?>

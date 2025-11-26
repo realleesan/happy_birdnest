@@ -1,9 +1,11 @@
 <?php
-// Bắt đầu session
-session_start();
-
-// Include config để sử dụng SITE_URL
+// Include config trước để force HTTPS redirect nếu cần
 require_once __DIR__ . '/../includes/config.php';
+
+// Bắt đầu session (config đã được load)
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Kết nối database
 require_once __DIR__ . '/../includes/database.php';
@@ -144,13 +146,17 @@ include __DIR__ . '/../includes/header.php';
             <div class="col-lg-6">
                 <div class="product-gallery">
                     <?php
-                    // Helper function to fix image URL
+                    // Helper function to fix image URL and ensure HTTPS for production
                     function fixImageUrl($url) {
-                        if (empty($url)) return '/Happy_BirdNest/assets/images/placeholder.jpg';
+                        if (empty($url)) {
+                            return strpos($_SERVER['HTTP_HOST'], 'localhost') !== false 
+                                ? '/Happy_BirdNest/assets/images/placeholder.jpg'
+                                : SITE_URL . '/assets/images/placeholder.jpg';
+                        }
                         
-                        // If it's already a full URL, use it as is
+                        // If it's already a full URL, ensure HTTPS for production
                         if (preg_match('/^https?:\/\//', $url)) {
-                            return $url;
+                            return ensureHttps($url);
                         }
                         // If it starts with /, check if we need to add Happy_BirdNest
                         elseif (strpos($url, '/') === 0) {
@@ -159,8 +165,11 @@ include __DIR__ . '/../includes/header.php';
                                 if (strpos($url, '/Happy_BirdNest/') === false && strpos($url, '/uploads/') !== false) {
                                     return '/Happy_BirdNest' . $url;
                                 }
+                                return $url;
+                            } else {
+                                // Production: prepend SITE_URL to ensure HTTPS
+                                return SITE_URL . $url;
                             }
-                            return $url;
                         }
                         // Otherwise, add leading slash
                         else {
@@ -170,8 +179,11 @@ include __DIR__ . '/../includes/header.php';
                                 if (strpos($url, '/Happy_BirdNest/') === false && strpos($url, '/uploads/') !== false) {
                                     $url = '/Happy_BirdNest' . $url;
                                 }
+                                return $url;
+                            } else {
+                                // Production: prepend SITE_URL to ensure HTTPS
+                                return SITE_URL . $url;
                             }
-                            return $url;
                         }
                     }
                     
@@ -183,7 +195,7 @@ include __DIR__ . '/../includes/header.php';
                              alt="<?= htmlspecialchars($product['product_name']) ?>" 
                              class="img-fluid w-100 h-100 object-fit-cover"
                              id="main-product-image"
-                             onerror="this.src='/Happy_BirdNest/assets/images/placeholder.jpg'; this.onerror=null;">
+                             onerror="this.src='<?= htmlspecialchars(strpos($_SERVER['HTTP_HOST'], 'localhost') !== false ? '/Happy_BirdNest/assets/images/placeholder.jpg' : SITE_URL . '/assets/images/placeholder.jpg') ?>'; this.onerror=null;">
                     </div>
                     
                     <!-- Thumbnails -->
@@ -195,7 +207,7 @@ include __DIR__ . '/../includes/header.php';
                                      alt="" 
                                      class="w-100 h-100 object-fit-cover"
                                      onclick="changeMainImage(this)"
-                                     onerror="this.src='/Happy_BirdNest/assets/images/placeholder.jpg'; this.onerror=null;">
+                                     onerror="this.src='<?= htmlspecialchars(strpos($_SERVER['HTTP_HOST'], 'localhost') !== false ? '/Happy_BirdNest/assets/images/placeholder.jpg' : SITE_URL . '/assets/images/placeholder.jpg') ?>'; this.onerror=null;">
                             </div>
                             
                             <!-- Additional images thumbnails -->
@@ -206,7 +218,7 @@ include __DIR__ . '/../includes/header.php';
                                          alt="" 
                                          class="w-100 h-100 object-fit-cover"
                                          onclick="changeMainImage(this)"
-                                         onerror="this.src='/Happy_BirdNest/assets/images/placeholder.jpg'; this.onerror=null;">
+                                         onerror="this.src='<?= htmlspecialchars(strpos($_SERVER['HTTP_HOST'], 'localhost') !== false ? '/Happy_BirdNest/assets/images/placeholder.jpg' : SITE_URL . '/assets/images/placeholder.jpg') ?>'; this.onerror=null;">
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -292,7 +304,7 @@ include __DIR__ . '/../includes/header.php';
                                 <span class="text-muted">Danh mục:</span>
                                 <div class="d-flex flex-wrap gap-2 mt-1">
                                     <?php foreach ($product_categories as $category): ?>
-                                        <a href="/products.php?category=<?= $category['category_id'] ?>" 
+                                        <a href="<?php echo SITE_URL; ?>/products?category=<?= $category['category_id'] ?>" 
                                            class="text-decoration-none">
                                             <?= htmlspecialchars($category['category_name']) ?>
                                             <?php if ($category['is_primary']): ?>
@@ -335,7 +347,7 @@ include __DIR__ . '/../includes/header.php';
                                 <span class="text-muted">Tags:</span>
                                 <div class="d-flex flex-wrap gap-2 mt-2">
                                     <?php foreach ($product_tags as $tag): ?>
-                                        <a href="/products.php?tag=<?= htmlspecialchars($tag['tag_slug']) ?>" 
+                                        <a href="<?php echo SITE_URL; ?>/products?tag=<?= htmlspecialchars($tag['tag_slug']) ?>" 
                                            class="badge bg-secondary text-decoration-none">
                                             <i class="fas fa-tag me-1"></i><?= htmlspecialchars($tag['tag_name']) ?>
                                         </a>
@@ -480,7 +492,7 @@ include __DIR__ . '/../includes/header.php';
                                                 <div class="d-flex align-items-center">
                                                     <div class="me-3">
                                                         <?php if (!empty($review['avatar_url'])): ?>
-                                                            <img src="<?= htmlspecialchars($review['avatar_url']) ?>" 
+                                                            <img src="<?= htmlspecialchars(ensureHttps($review['avatar_url'])) ?>" 
                                                                  alt="" 
                                                                  class="rounded-circle" 
                                                                  style="width: 50px; height: 50px; object-fit: cover;">
@@ -596,8 +608,8 @@ include __DIR__ . '/../includes/header.php';
                                     <strong>Vui lòng đăng nhập để gửi đánh giá</strong>
                                     <p class="mb-0 mt-2">Bạn cần đăng nhập để có thể gửi đánh giá cho sản phẩm này.</p>
                                     <div class="mt-3">
-                                        <a href="<?php echo SITE_URL; ?>/auth/login.php" class="btn btn-primary me-2">Đăng nhập</a>
-                                        <a href="<?php echo SITE_URL; ?>/auth/register.php" class="btn btn-outline-primary">Đăng ký</a>
+                                        <a href="<?php echo SITE_URL; ?>/login" class="btn btn-primary me-2">Đăng nhập</a>
+                                        <a href="<?php echo SITE_URL; ?>/register" class="btn btn-outline-primary">Đăng ký</a>
                                     </div>
                                 </div>
                                 <?php endif; ?>
@@ -947,7 +959,7 @@ function submitReview() {
                 
                 // Nếu yêu cầu đăng nhập, redirect đến trang login
                 if (response.require_login) {
-                    window.location.href = '<?php echo SITE_URL; ?>/auth/login.php';
+                    window.location.href = '<?php echo SITE_URL; ?>/login';
                     return;
                 }
                 

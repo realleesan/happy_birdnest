@@ -143,7 +143,8 @@ include '../includes/components/page-header.php';
                                 <button type="submit" name="change_password" class="btn btn-gold">
                                     <i class="fas fa-save me-2"></i>Đổi mật khẩu
                                 </button>
-                                <a href="forgot-password.php" class="text-gold">Quên mật khẩu?</a>
+                                <?php require_once __DIR__ . '/../includes/config.php'; ?>
+                                <a href="<?php echo SITE_URL; ?>/forgot-password" class="text-gold">Quên mật khẩu?</a>
                             </div>
                         </form>
                     </div>
